@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="220" viewBox="0 0 460 220">
+  <rect width="460" height="220" fill="#fffdf8"/>
+  <g stroke="#5e5346" stroke-width="2" fill="none">
+    <path d="M60 50H400"/>
+    <path d="M60 50V170H400V50"/>
+    <path d="M130 50V170M330 50V170"/>
+    <path d="M130 85H205M205 85V135M205 135H330M205 135V170"/>
+  </g>
+  <g stroke="#b55d3d" stroke-width="3" fill="none">
+    <path d="M75 35v30M65 45h20M65 55h20" stroke-width="2"/>
+  </g>
+  <text x="82" y="32" font-family="serif" font-size="12" fill="#5e5346">6 V</text>
+  <rect x="175" y="82" width="60" height="20" rx="2" fill="#f5eadb" stroke="#8c7b68"/>
+  <text x="186" y="97" font-family="serif" font-size="12" fill="#5e5346">R₁=2Ω</text>
+  <rect x="230" y="132" width="60" height="20" rx="2" fill="#f5eadb" stroke="#8c7b68"/>
+  <text x="241" y="147" font-family="serif" font-size="12" fill="#5e5346">R₂=3Ω</text>
+  <text x="340" y="115" font-family="serif" font-size="12" fill="#8c7b68">并联</text>
+</svg>

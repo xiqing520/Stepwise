@@ -1,0 +1,46 @@
+# Local dependencies and build tools
+node_modules/
+mobile/node_modules/
+.browsers/
+.chrome-*/
+
+# Local logs, environment and generated runtime files
+.env
+.env.*
+*.log
+desktop-runtime.cjs
+electron-builder.*.yml
+public/js/local-engine.bundle.js
+
+# Generated sites, installers and test output
+dist/
+artifacts/
+stepwise-standalone.html
+stepwise-mobile.html
+.tmp*
+
+# Local progress notes / private retained snapshots (kept outside the repo)
+memory/
+backups/
+.tmp-video/
+
+# Android / iOS generated build output and signing material
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/capacitor-cordova-android-plugins/build/
+mobile/android/local.properties
+mobile/android/*.keystore
+mobile/android/*.jks
+mobile/android/key.properties
+mobile/ios/App/Pods/
+mobile/ios/App/DerivedData/
+mobile/ios/App/build/
+mobile/ios/App/*.xcworkspace/xcuserdata/
+mobile/ios/App/*.xcodeproj/xcuserdata/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

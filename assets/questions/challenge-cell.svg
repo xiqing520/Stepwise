@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250">
+  <rect width="460" height="250" fill="#fffdf8"/>
+  <rect x="55" y="105" width="110" height="95" rx="6" fill="#eef6f2" stroke="#8c7b68"/>
+  <rect x="295" y="105" width="110" height="95" rx="6" fill="#f7efe2" stroke="#8c7b68"/>
+  <line x1="110" y1="70" x2="110" y2="190" stroke="#5e5346" stroke-width="4"/>
+  <line x1="350" y1="70" x2="350" y2="190" stroke="#b55d3d" stroke-width="4"/>
+  <text x="84" y="218" font-family="serif" font-size="13" fill="#5e5346">Zn</text>
+  <text x="324" y="218" font-family="serif" font-size="13" fill="#5e5346">Cu</text>
+  <path d="M110 70H170M290 70H350M170 70Q230 35 290 70" fill="none" stroke="#5e5346" stroke-width="1.5"/>
+  <circle cx="230" cy="48" r="16" fill="#fffdf8" stroke="#5e5346"/>
+  <text x="224" y="52" font-family="serif" font-size="10" fill="#5e5346">V</text>
+  <path d="M170 150H285" stroke="#2f6b5e" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="195" y="140" font-family="serif" font-size="11" fill="#2f6b5e">盐桥</text>
+  <text x="62" y="125" font-family="serif" font-size="11" fill="#8c7b68">ZnSO₄</text>
+  <text x="302" y="125" font-family="serif" font-size="11" fill="#8c7b68">CuSO₄</text>
+</svg>

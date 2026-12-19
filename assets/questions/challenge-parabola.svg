@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240">
+  <rect width="460" height="240" fill="#fffdf8"/>
+  <g stroke="#d8cfbf" stroke-width="1">
+    <path d="M40 20V210M40 210H440" fill="none"/>
+    <path d="M40 115H440M230 20V210" stroke-dasharray="4 4"/>
+  </g>
+  <path d="M120 35C190 75 270 145 330 205" fill="none" stroke="#b55d3d" stroke-width="2"/>
+  <path d="M120 205C190 165 270 95 330 35" fill="none" stroke="#b55d3d" stroke-width="2"/>
+  <circle cx="250" cy="115" r="4" fill="#2f6b5e"/>
+  <text x="258" y="110" font-family="serif" font-size="13" fill="#2f6b5e">F(1,0)</text>
+  <line x1="150" y1="70" x2="350" y2="170" stroke="#8c7b68" stroke-width="1.5"/>
+  <circle cx="150" cy="70" r="3" fill="#8c7b68"/>
+  <circle cx="350" cy="170" r="3" fill="#8c7b68"/>
+  <text x="138" y="62" font-family="serif" font-size="13" fill="#5e5346">A</text>
+  <text x="358" y="180" font-family="serif" font-size="13" fill="#5e5346">B</text>
+  <text x="55" y="35" font-family="serif" font-size="14" fill="#5e5346">y²=4x</text>
+</svg>

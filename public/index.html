@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171b18" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="拾阶" />
+    <link rel="apple-touch-icon" href="/assets/app-icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta
+      name="description"
+      content="拾阶：面向高中生的编程 × AI Agent 与九科渐进式学习工作台，含学习地图、每日计划、导师、训练场与联网搜索。"
+    />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>拾阶 · 不积跬步，无以至千里</title>
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="app-shell" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="主导航"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main class="view" id="view" tabindex="-1">
+          <div class="boot-screen" id="boot">
+            <div class="boot-mark">拾阶</div>
+            <p>正在铺开你的学习地图…</p>
+          </div>
+        </main>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航"></nav>
+    <div id="overlay-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script src="/vendor/katex/katex.min.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

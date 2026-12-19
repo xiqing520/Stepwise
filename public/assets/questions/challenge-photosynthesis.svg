@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240">
+  <rect width="460" height="240" fill="#fffdf8"/>
+  <g stroke="#d8cfbf" stroke-width="1">
+    <path d="M55 25V205M55 205H430" fill="none"/>
+  </g>
+  <path d="M55 195C130 190 170 120 220 90C270 60 320 58 420 58" fill="none" stroke="#2f6b5e" stroke-width="2.5"/>
+  <line x1="285" y1="58" x2="285" y2="205" stroke="#b55d3d" stroke-dasharray="4 4"/>
+  <circle cx="285" cy="58" r="4" fill="#b55d3d"/>
+  <text x="294" y="52" font-family="serif" font-size="12" fill="#b55d3d">P 点</text>
+  <text x="15" y="40" font-family="serif" font-size="12" fill="#5e5346">光合速率</text>
+  <text x="375" y="228" font-family="serif" font-size="12" fill="#5e5346">光照强度</text>
+</svg>

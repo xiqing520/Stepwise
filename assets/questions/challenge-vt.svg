@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240">
+  <rect width="460" height="240" fill="#fffdf8"/>
+  <g stroke="#d8cfbf" stroke-width="1">
+    <path d="M50 30V205M50 205H430" fill="none"/>
+    <path d="M50 155H430M50 105H430M50 55H430" stroke-dasharray="3 5"/>
+  </g>
+  <path d="M50 205L410 30" fill="none" stroke="#b55d3d" stroke-width="2.5"/>
+  <path d="M50 205L410 205L410 30Z" fill="#b55d3d" opacity="0.12"/>
+  <circle cx="410" cy="30" r="4" fill="#b55d3d"/>
+  <text x="420" y="32" font-family="serif" font-size="12" fill="#5e5346">(4,8)</text>
+  <text x="20" y="40" font-family="serif" font-size="12" fill="#5e5346">v/(m·s⁻¹)</text>
+  <text x="390" y="228" font-family="serif" font-size="12" fill="#5e5346">t/s</text>
+  <text x="100" y="135" font-family="serif" font-size="12" fill="#8c7b68">面积=位移</text>
+</svg>

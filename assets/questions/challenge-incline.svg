@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240">
+  <rect width="460" height="240" fill="#fffdf8"/>
+  <path d="M60 200L400 200L400 90Z" fill="#f2e7d6" stroke="#8c7b68" stroke-width="1.5"/>
+  <path d="M60 200L400 90" stroke="#b55d3d" stroke-width="2.5"/>
+  <rect x="250" y="124" width="46" height="30" rx="3" fill="#fffaf0" stroke="#5e5346" stroke-width="1.5" transform="rotate(-20 273 139)"/>
+  <line x1="273" y1="139" x2="273" y2="190" stroke="#b55d3d" stroke-width="2"/>
+  <polygon points="273,196 268,184 278,184" fill="#b55d3d"/>
+  <text x="280" y="185" font-family="serif" font-size="12" fill="#b55d3d">mg</text>
+  <path d="M120 200A60 60 0 0 1 180 200" fill="none" stroke="#2f6b5e" stroke-width="1.5"/>
+  <text x="130" y="188" font-family="serif" font-size="12" fill="#2f6b5e">30°</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240">
+  <rect width="460" height="240" fill="#fffdf8"/>
+  <g stroke="#d8cfbf" stroke-width="1">
+    <path d="M40 20V210M40 120H440" fill="none"/>
+    <path d="M230 25V210" stroke-dasharray="3 5"/>
+  </g>
+  <ellipse cx="230" cy="120" rx="130" ry="75" fill="none" stroke="#b55d3d" stroke-width="2.5"/>
+  <circle cx="160" cy="120" r="4" fill="#2f6b5e"/>
+  <circle cx="300" cy="120" r="4" fill="#2f6b5e"/>
+  <text x="135" y="140" font-family="serif" font-size="12" fill="#2f6b5e">F₁</text>
+  <text x="305" y="140" font-family="serif" font-size="12" fill="#2f6b5e">F₂</text>
+  <circle cx="230" cy="45" r="4" fill="#8c7b68"/>
+  <text x="238" y="42" font-family="serif" font-size="12" fill="#5e5346">P</text>
+  <line x1="160" y1="120" x2="230" y2="45" stroke="#8c7b68" stroke-dasharray="4 4"/>
+  <line x1="300" y1="120" x2="230" y2="45" stroke="#8c7b68" stroke-dasharray="4 4"/>
+</svg>
