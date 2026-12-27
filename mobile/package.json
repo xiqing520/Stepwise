@@ -1,7 +1,7 @@
 {
   "name": "stepwise-mobile",
   "private": true,
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "拾阶 Android / iOS 原生壳",
   "scripts": {
     "sync": "cap sync",

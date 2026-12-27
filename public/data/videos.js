@@ -3,6 +3,7 @@
 // hard-coded video IDs, so the recommendation survives uploads/re-uploads.
 
 import { getModule, getSubject } from './curriculum.js';
+import { VIDEO_CATALOG } from './video-catalog.js';
 
 export const VIDEO_LEVELS = [
   { id: '基础', label: '基础', caption: '概念、课本例题、基础题型', color: 'sage' },
@@ -83,12 +84,143 @@ export const VIDEO_CREATORS = [
 
 const CREATOR_INDEX = new Map(VIDEO_CREATORS.map((creator) => [creator.id, creator]));
 
-export function bilibiliSearch(query) {
-  return `https://search.bilibili.com/all?keyword=${encodeURIComponent(query)}`;
-}
+// Mid comes from the chosen public video's owner; avoids a name-search page.
+const CREATOR_MID = {
+  "遇见狂神说": "95256449",
+  "GeekHour": "102438649",
+  "黑马程序员": "37974444",
+  "莫烦Python": "243821484",
+  "蜂考": "176932693",
+  "逊哥带你学计算机": "454637713",
+  "苑昊老师": "393081225",
+  "尚硅谷": "302417610",
+  "恋恋风辰zack": "271469206",
+  "郑城_": "329954990",
+  "AIAgent开发": "316396038",
+  "程序员花菜": "71239058",
+  "程序员鱼皮": "12890453",
+  "飞翔的企鹅编号9527": "39255636",
+  "技术蛋老师": "327247876",
+  "隐雾SEC": "503070487",
+  "小杨一直在卷": "1683052693",
+  "高考语文要逆袭": "1094388177",
+  "国家玮的语文日常": "485578465",
+  "高中语文-凝语素笺": "50993866",
+  "早茶老师": "84521760",
+  "刘老狮讲语文": "509653699",
+  "OK语文": "3493281113573620",
+  "阿贞爱上了语文": "3546752302975108",
+  "教语文的旦旦飘香": "522107107",
+  "天哥高考": "3494377953430491",
+  "北大学长跳跳": "439177375",
+  "萧萧竹-": "474257884",
+  "高中教材帮": "3546712752786136",
+  "凉学长喜欢讲数学": "438836652",
+  "一数": "14229967",
+  "fanxl_kw": "506123929",
+  "数理余论": "389275077",
+  "zzk与数": "3493093579950107",
+  "一数公益课程-": "3546918974131156",
+  "番茄学数": "1820388116",
+  "小平哥高中数学": "487908509",
+  "做数学题的老爸": "624467767",
+  "北大糖的数学课": "85803565",
+  "讲极难": "276194160",
+  "高中数学了解一下": "56837775",
+  "神奇小猪的数学课": "23289785",
+  "北大刘秋龙讲数学": "1599222842",
+  "高考数学张琳老师": "3493082106431858",
+  "北大邱怼怼": "1851735112",
+  "肖神Xmath": "2217423",
+  "ToMath小火车": "2918884",
+  "一英儿": "632207543",
+  "英语朱博士": "1693432409",
+  "维琪的英语笔记": "17573743",
+  "Cathy的英语课堂": "2005814792",
+  "高中英语颖姐": "14847623",
+  "一只壳Ker": "29288296",
+  "凯伦特Karrot": "521342409",
+  "英语盖老师": "395867084",
+  "晓艳教英语": "1497463202",
+  "Alinda高中英语教学": "298303729",
+  "教英语的千千和月月": "280764599",
+  "白岸cc": "3546744403003862",
+  "学姐请你吃桃桃": "396247638",
+  "夏梦迪-高考物理": "53265107",
+  "花傘": "299857190",
+  "郭爷物理": "149335520",
+  "宋承泽Physics": "10770584",
+  "物理ccc": "1086769175",
+  "楠叔大物理": "214004443",
+  "一化儿": "1526560679",
+  "化学老师李政": "476738879",
+  "清越高中化学课": "1407319999",
+  "韩伟化学": "96990112",
+  "不伶不俐的人": "3546937032706356",
+  "孙悟饭的任意门": "1118823303",
+  "化学超人": "416601949",
+  "枕月听香": "669690369",
+  "余学长数理可视化": "3747571096883114",
+  "化学教员张子涵": "407270850",
+  "Teacher-Peng-化学课": "180821329",
+  "芷兰轩": "298055586",
+  "智姐高中化学": "3546735571896649",
+  "化学YY老师": "2098154476",
+  "虎皮的化学心得": "20700180",
+  "云鹏生物": "3546963637176547",
+  "锦城大同教育": "455710037",
+  "一毛生物": "510762590",
+  "小宗老师讲生物": "1730814531",
+  "见医知二": "1842737120",
+  "生物苏na老师": "501769170",
+  "果果老师讲生物": "567884857",
+  "医学苦旅": "3546734959528578",
+  "李林生物": "229823308",
+  "小白杨Populus生物课堂": "619088580",
+  "中流邸柱": "3546664788822443",
+  "一史er": "1893255165",
+  "-海岛小树-": "3546644146555776",
+  "谢老师讲历史": "3546725407001469",
+  "汤糖躺烫唐小胖": "1169482524",
+  "段sir是懂王": "402847001",
+  "咩咩扬仔": "399545642",
+  "秋名山智慧学神": "1753542594",
+  "是彭彭诶_教历史版": "41661849",
+  "袁史部落": "420218044",
+  "来一杯冷静": "453844233",
+  "一数er公益课堂": "3493144635115783",
+  "中文系五匪子": "7920565",
+  "历史老师定哥": "321084528",
+  "高中地理老师-小7": "3461565468641443",
+  "羊羊的地理教室": "471009583",
+  "做课件的地理杨老师": "27275772",
+  "LINSKY707": "1987180616",
+  "地理星河馆": "502834124",
+  "木慕沐的地理世界": "109210883",
+  "吃掉一颗药": "66980811",
+  "刘勖雯政史地": "341071568",
+  "地理老师图图": "3546579407473115",
+  "高中地理姜老师": "1741074410",
+  "一政er": "1783648697",
+  "Koi大大": "280683362",
+  "高中政治研究者": "1678544209",
+  "仁哥高考政治": "1872993878",
+  "我是紫童": "642203764",
+  "琳妈讲政治": "3494354035411221",
+  "一政治儿": "1586660993",
+  "政治老师爱政治": "588666649"
+};
+
+const VIDEO_INDEX = new Map(Object.entries(VIDEO_CATALOG).map(([moduleId, list]) => [moduleId, list.map((video) => ({
+  ...video,
+  id: `${moduleId}-${video.bvid}`,
+  creator: video.author,
+  url: `https://www.bilibili.com/video/${video.bvid}`,
+}))]));
 
 export function creatorUrl(creator) {
-  return bilibiliSearch(creator.query || creator.name);
+  const mid = creator.mid || CREATOR_MID[creator.name];
+  return mid ? `https://space.bilibili.com/${mid}` : 'https://www.bilibili.com/';
 }
 
 export function subjectLabel(subjectId) {
@@ -110,6 +242,20 @@ export function creatorsForSubject(subjectId, level = '') {
 
 export function videosForModule(module, limit = 3) {
   if (!module) return [];
+  const list = VIDEO_INDEX.get(module.id) || [];
+  if (!list.length) return videosForLegacyModule(module, limit);
+  const subject = module.track === 'code' ? 'code' : module.subject;
+  return list.slice(0, limit).map((video) => ({
+    ...video,
+    creatorId: '',
+    level: levelForDifficulty(module.difficulty),
+    topic: module.concepts?.[0] || module.title,
+    subject,
+  }));
+}
+
+// Fallback only for modules added after this catalog was curated.
+function videosForLegacyModule(module, limit = 3) {
   const subject = module.track === 'code' ? 'code' : module.subject;
   if (!subject) return [];
   const level = levelForDifficulty(module.difficulty);
@@ -118,34 +264,22 @@ export function videosForModule(module, limit = 3) {
   const others = pool.filter((creator) => !creator.levels.includes(level));
   const topic = module.concepts?.[0] || module.title;
   const suffix = subject === 'code' ? '编程' : `高中${subjectLabel(subject)}`;
-  return [...exact, ...others].slice(0, limit).map((creator) => ({
-    id: `${module.id}-${creator.id}`,
-    creatorId: creator.id,
-    creator: creator.name,
-    level: creator.levels.includes(level) ? level : creator.levels[creator.levels.length - 1],
-    topic,
-    subject,
-    url: bilibiliSearch(`${creator.name} ${topic} ${suffix}`),
-  }));
+  return [];
 }
 
 export function videosForQuestion(question, limit = 3) {
   if (!question) return [];
   const module = question.moduleId ? getModule(question.moduleId) : null;
-  const subject = module?.track === 'code' ? 'code' : module?.subject || question.subject || '';
-  if (!subject) return [];
-  const level = levelForDifficulty(question.difficulty || module?.difficulty || 2);
-  const topic = module?.concepts?.[0] || question.domain || '知识点';
-  const pool = VIDEO_CREATORS.filter((creator) => creator.subjects.includes(subject));
-  const exact = pool.filter((creator) => creator.levels.includes(level));
-  const others = pool.filter((creator) => !creator.levels.includes(level));
-  return [...exact, ...others].slice(0, limit).map((creator) => ({
-    creatorId: creator.id,
-    creator: creator.name,
-    level: creator.levels.includes(level) ? level : creator.levels[creator.levels.length - 1],
-    topic,
+  if (!module) return [];
+  const list = VIDEO_INDEX.get(module.id) || [];
+  if (!list.length) return [];
+  const subject = module.track === 'code' ? 'code' : module.subject;
+  return list.slice(0, limit).map((video) => ({
+    ...video,
+    creatorId: '',
+    level: levelForDifficulty(question.difficulty || module.difficulty || 2),
+    topic: module.concepts?.[0] || question.domain || '知识点',
     subject,
-    url: bilibiliSearch(`${creator.name} ${topic} ${subject === 'code' ? '编程' : `高中${subjectLabel(subject)}`}`),
   }));
 }
 
@@ -154,3 +288,12 @@ export function creatorsForIds(ids) {
 }
 
 export const VIDEO_COUNT = VIDEO_CREATORS.length;
+
+export const VIDEO_CATALOG_STATS = {
+  modules: Object.keys(VIDEO_CATALOG).length,
+  videos: Object.values(VIDEO_CATALOG).reduce((sum, list) => sum + list.length, 0),
+};
+
+export function hasVideoCatalog(moduleId) {
+  return Boolean(VIDEO_CATALOG[moduleId]?.length);
+}

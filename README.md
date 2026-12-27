@@ -169,7 +169,7 @@ node server.mjs
 - 其中语文、英语、数学、物理、化学合计 **1003 道**，含 **843 道真题** 和 5 道带本地题图的理科题；数学/物理/化学的公式题由内置 KaTeX 渲染，题图使用 `assets/questions/`；
 - 真题来自 [GAOKAO-Bench](https://github.com/OpenLMLab/GAOKAO-Bench) 与 [GAOKAO-Bench-Updates](https://github.com/OpenLMLab/GAOKAO-Bench-Updates)（Apache-2.0 数据集），每题保留年份、卷别与来源；纯图片选项和无法解析的题仍未导入；
 - **第四任务**：985/顶尖 985/浙大冲刺且每天 ≥60 分钟时，计划自动增加「冲顶加练」；
-- **知识点视频推荐**：答错后按题目模块推荐对应 UP 主，模块详情也有视频入口；
+- **知识点视频推荐**：答错后按题目模块直达对应 B 站视频，模块详情也有视频入口；
 - **错题 48 小时回炉**与「压轴只拿前两问」等冲顶习惯提示。
 
 ### 每天怎么用
@@ -267,10 +267,10 @@ node server.mjs
 
 编程线现在也有独立的视频、题库与资料：
 
-- **视频**：20 位编程/AI UP 主，覆盖 Python、算法、网络、后端、深度学习与 Agent；视频学习页可按「编程」筛选
+- **视频**：编程线 12 个模块全部收录精选 B 站视频，覆盖 Python、算法、网络、后端、深度学习与 Agent；打开即到原视频，不再跳搜索页
 - **题库**：132 道编程/AI 题，覆盖 Python 基础、数据结构、Git/HTTP、SQL、RAG、Tool Calling、ReAct、提示词注入与 API 安全
 - **资料**：新增 CS50、MIT Missing Semester、Full Stack Open、Real Python、roadmap.sh、LeetCode、SQLBolt、Hugging Face LLM Course、OpenAI Cookbook、fast.ai
-- **模块详情**：编程节点的视频入口现在也会推荐对应 UP 主，不再只对高中模块生效
+- **模块详情**：编程节点与高中九科一样，直接给出对应知识点的视频清单
 
 ## 笔记、复习与专业路线
 
@@ -325,7 +325,7 @@ node server.mjs
 - **英语听力**：5 组站内精听，使用浏览器语音朗读，可调 0.75×–1.15× 语速、隐藏原文、做听后题；另附[高中英语辅导网](http://www.gaozhongyingyu.com/)、[人人听力网](http://www.rrting.net/)、[国家中小学智慧教育平台](https://www.smartedu.cn/)、[BBC Learning English](https://www.bbc.co.uk/learningenglish/)、[VOA Learning English](https://learningenglish.voanews.com/) 入口。
 - **作文素材**：9 张原创素材卡，按科技、成长、时代、文化、共情、语言、故乡、媒介分类，每张包含角度、论据、可用表达与适用题目；附[纸条作文](https://www.zhitiao.cn/)、[知著网时评](https://c.m.163.com/news/sub/T1445570698867.html)、[人民网评](https://opinion.people.com.cn/) 入口。
 - **理科实验**：9 个物理/化学/生物实验，写清原理、安全注意与观察重点；附[中国科普博览](https://www.kepu.net.cn/)、[中国数字科技馆](https://www.cdstm.cn/) 入口。
-- **视频讲解**：53 位 B 站 UP 主，按科目与「基础/拔高/培优」分层；链接使用「UP 主 + 知识点」的 B 站搜索，避免固定视频失效。模块详情和答错反馈会按知识点自动推荐。
+- **视频讲解**：已为全部 120 个学习模块收录 241 条 B 站视频，其中编程 24 条、高中九科 217 条；每条都有确定的 BV 号、UP 主标题与时长，打开即到原视频，不再跳 B 站搜索页、不再把搜索词丢给用户。视频学习页可按科目与年级筛选，模块详情、答错反馈与今日推荐共用同一份精选目录。
 
 站外内容均通过新窗口跳转到原平台，不搬运受版权保护的音频、文章、课程或视频。
 
@@ -338,12 +338,12 @@ node server.mjs
 - **复习回顾**：按 1/2/4/8/16/32/60 天间隔，把错题、学过模块和笔记排成每日队列；四档评分、7 天预测、记忆轨迹
 - **怎么学**：从今日当前节点进入，按「学什么 / 怎么学 / 去哪学 / 怎么算学会」展开
 - **7 天节奏**：不绑定日期的滚动周期，5 天推进 + 周考 + 复盘 + 休息
-- **视频学习**：今日推荐、53 位 UP 主分层、看完打卡与观看记录
+- **视频学习**：120 个模块的精选视频目录、按科目/年级筛选、今日推荐、看完打卡与观看记录
 - **资料库**：联网/站内搜索、47 条精选资料、个人笔记
 - **笔记**：课程/论文/实验/错题/安全实验模板，标签筛选、Markdown 预览、编辑删除、导出
 - **专业**：26 个 AI / 大模型专题 + 22 个网络安全专题，按难度展开知识点、动手任务和参考
-- **拓展**：英语精听、作文素材与估分、理科实验、压轴题、53 位 UP 主视频分层
-- **设置**：学习画像、模型、搜索、数据备份与清空
+- **拓展**：英语精听、作文素材与估分、理科实验、压轴题、241 条精选视频直达
+- **设置**：学习画像、搜索、版本更新、数据备份与清空、反馈与自愿支持
 
 ## 页面引文
 
@@ -424,7 +424,7 @@ node scripts/standalone-check.mjs # file:// 方式验证单文件版
 
 ## 桌面端与跨平台
 
-Windows 提供免安装包 `dist/Stepwise-v0.9.3-win-x64.zip`，解压后双击 `Stepwise.exe` 即可运行，不写注册表。手机浏览器可直接打开 `dist/stepwise-mobile.html`，页面已按 492px 宽度适配，也能添加到主屏幕作为快捷入口。Android 已实际构建可侧载 APK：`dist/Stepwise-v0.9.3-android.apk`（debug 签名，minSdk 24，targetSdk 36，离线本地引擎）。Capacitor 原生工程在 [mobile/](mobile/)，源码包为 `dist/stepwise-mobile-source.zip`。iOS 的 Xcode 工程已生成，但 IPA 仍需 macOS + Xcode + Apple 签名；macOS 签名包同样需要 Apple 工具链，本机不会伪造。构建步骤与产物边界见 [docs/PACKAGING.md](docs/PACKAGING.md)。
+Windows 提供免安装包 `dist/Stepwise-v0.9.4-win-x64.zip`，解压后双击 `Stepwise.exe` 即可运行，不写注册表。手机浏览器可直接打开 `dist/stepwise-mobile.html`，页面已按 492px 宽度适配，也能添加到主屏幕作为快捷入口。Android 已实际构建可侧载 APK：`dist/Stepwise-v0.9.4-android.apk`（debug 签名，minSdk 24，targetSdk 36，离线本地引擎）。Capacitor 原生工程在 [mobile/](mobile/)，源码包为 `dist/stepwise-mobile-source.zip`。iOS 的 Xcode 工程已生成，但 IPA 仍需 macOS + Xcode + Apple 签名；macOS 签名包同样需要 Apple 工具链，本机不会伪造。构建步骤与产物边界见 [docs/PACKAGING.md](docs/PACKAGING.md)。
 
 ## 已知边界
 

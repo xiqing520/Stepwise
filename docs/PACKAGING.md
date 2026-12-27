@@ -4,11 +4,11 @@
 
 | 平台 | 产物 | 状态 |
 | --- | --- | --- |
-| Windows x64 | `dist/Stepwise-v0.9.3-win-x64.zip` | 可解压直接运行 |
+| Windows x64 | `dist/Stepwise-v0.9.4-win-x64.zip` | 可解压直接运行 |
 | Web | `stepwise-standalone.html` | 单文件离线版 |
 | Web | `dist/stepwise-share.zip` | 含服务端与静态资源的分享包 |
 | 手机浏览器 | `dist/stepwise-mobile.html` | 单文件移动版，可直接在手机打开 |
-| Android APK | `dist/Stepwise-v0.9.3-android.apk` | Debug 签名，可直接侧载；离线本地引擎，不含独立 3D 实验模块 |
+| Android APK | `dist/Stepwise-v0.9.4-android.apk` | Debug 签名，可直接侧载；离线本地引擎，不含独立 3D 实验模块 |
 | Android/iOS 源码 | `dist/stepwise-mobile-source.zip` | Capacitor 原生工程，Web 资源已同步到最新版，不含 `node_modules` |
 
 Windows 包是未签名版本，首次运行可能出现 SmartScreen 提示；确认来源后选择“更多信息 → 仍要运行”。
@@ -30,11 +30,11 @@ npm run build:3d
 npm run build:desktop
 ```
 
-构建脚本会先把白名单文件放到 `dist/desktop-app`，再用 Electron 45.2.2 生成 `dist/stepwise-v0.9.3-build/win-unpacked`。如果 electron-builder 的 7za 在当前机器上无法写压缩包，可在生成 `win-unpacked` 后手动压缩：
+构建脚本会先把白名单文件放到 `dist/desktop-app`，再用 Electron 45.2.2 生成 `dist/stepwise-v0.9.4-build/win-unpacked`。如果 electron-builder 的 7za 在当前机器上无法写压缩包，可在生成 `win-unpacked` 后手动压缩：
 
 ```powershell
-Compress-Archive -Path "dist\stepwise-v0.9.3-build\win-unpacked\*" `
-  -DestinationPath "dist\Stepwise-v0.9.3-win-x64.zip" -Force
+Compress-Archive -Path "dist\stepwise-v0.9.4-build\win-unpacked\*" `
+  -DestinationPath "dist\Stepwise-v0.9.4-win-x64.zip" -Force
 ```
 
 ## macOS 构建
@@ -63,7 +63,7 @@ cd android
 
 当前构建环境：`E:\Android\tools\jdk21\jdk-21.0.13.1+2`、`E:\Android\sdk`（platform-tools 36、platforms;android-36、build-tools;36.0.0）。
 
-产物：`mobile/android/app/build/outputs/apk/debug/app-debug.apk`，已复制为 `dist/Stepwise-v0.9.3-android.apk`（约 5.8 MB，debug 签名，minSdk 24，targetSdk 36）。正式发布执行 `assembleRelease`，配置发布 keystore 后生成可上架 APK/AAB。
+产物：`mobile/android/app/build/outputs/apk/debug/app-debug.apk`，已复制为 `dist/Stepwise-v0.9.4-android.apk`（约 5.8 MB，debug 签名，minSdk 24，targetSdk 36）。正式发布执行 `assembleRelease`，配置发布 keystore 后生成可上架 APK/AAB。
 
 ## iOS 工程（已生成）
 

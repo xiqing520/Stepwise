@@ -1,6 +1,6 @@
 {
   "name": "stepwise-learning",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "拾阶 · 编程 × Agent 与高中知识的渐进式学习工作台",
   "main": "server.mjs",
   "scripts": {

@@ -6,7 +6,10 @@ import {
   SCIENCE_SOURCES,
   EXPERIMENTS,
 } from '../../data/explore.js';
-import { VIDEO_CREATORS, VIDEO_LEVELS, creatorUrl, subjectLabel } from '../../data/videos.js';
+import { VIDEO_CATALOG_STATS, hasVideoCatalog, subjectLabel, videosForModule } from '../../data/videos.js';
+import { MODULES } from '../../data/curriculum.js';
+import { state } from '../store.js';
+import { currentModule } from '../engine.js';
 import { icon } from '../icons.js';
 import { escapeAttr, escapeHtml } from '../escape.js';
 import { mathHtml } from '../math.js';
@@ -18,7 +21,7 @@ const TABS = [
   { id: 'listening', name: '英语听力', icon: 'headphones', hint: '精听 + 平台入口' },
   { id: 'writing', name: '作文素材', icon: 'pen', hint: '角度 + 可用表达' },
   { id: 'science', name: '理科实验', icon: 'flask', hint: '原理 + 安全 + 观察重点' },
-  { id: 'video', name: '视频讲解', icon: 'video', hint: 'UP主分层 + B站跳转' },
+  { id: 'video', name: '视频讲解', icon: 'video', hint: '模块直达 + 精选视频' },
   { id: 'challenge', name: '压轴题', icon: 'target', hint: '高考压轴难度 + 分步解析' },
 ];
 
@@ -253,50 +256,30 @@ function scienceHtml(params) {
 
 function videoHtml(params) {
   const subjects = ['全部', '编程', '数学', '语文', '英语', '物理', '化学', '生物', '历史', '地理', '政治'];
-  const subject = subjects.includes(params.vsubject) ? params.vsubject : '全部';
-  const level = VIDEO_LEVELS.some((item) => item.id === params.vlevel) ? params.vlevel : '全部';
-  const list = VIDEO_CREATORS.filter((creator) => {
-    const subjectOk = subject === '全部' || creator.subjects.some((id) => subjectLabel(id) === subject);
-    const levelOk = level === '全部' || creator.levels.includes(level);
-    return subjectOk && levelOk;
+  const module = currentModule(state);
+  const fallback = module ? (module.track === 'code' ? '编程' : subjectLabel(module.subject)) : '数学';
+  const subject = subjects.includes(params.vsubject) ? params.vsubject : fallback;
+  const list = MODULES.filter((item) => hasVideoCatalog(item.id)).filter((item) => {
+    if (subject === '全部') return true;
+    return subject === '编程' ? item.track === 'code' : subjectLabel(item.subject) === subject;
   });
   return `<section class="panel video-library">
     ${sectionHead({
-      eyebrow: 'VIDEO MENTORS',
-      title: '按科目与层级找 UP 主',
-      desc: '层级是按常见内容难度做的学习建议，不代表 UP 主官方定位；链接打开 B 站搜索，优先看最新/合集。',
+      eyebrow: 'CURATED VIDEOS',
+      title: '从模块直达原视频',
+      desc: `${VIDEO_CATALOG_STATS.modules} 个模块，${VIDEO_CATALOG_STATS.videos} 条 B 站公开视频；点标题就在 B 站打开，不再跳转搜索。`,
     })}
-    <div class="video-level-guide">
-      ${VIDEO_LEVELS.map(
-        (item) => `<div class="level-guide ${item.color}"><span>${item.id}</span><strong>${item.caption}</strong></div>`,
-      ).join('')}
-    </div>
     <div class="material-filters">
       ${subjects.map((item) => `<button type="button" class="material-filter ${item === subject ? 'active' : ''}" data-vsubject="${item}">${item}</button>`).join('')}
     </div>
-    <div class="material-filters">
-      <button type="button" class="material-filter ${level === '全部' ? 'active' : ''}" data-vlevel="全部">全部层级</button>
-      ${VIDEO_LEVELS.map((item) => `<button type="button" class="material-filter ${item.id === level ? 'active' : ''}" data-vlevel="${item.id}">${item.id}</button>`).join('')}
+    <div class="curated-grid">
+      ${list.map((item) => `<article class="curated-module">
+        <div class="curated-module-head"><div><span class="mini-label">${item.track === 'code' ? 'PROGRAMMING' : escapeHtml(subjectLabel(item.subject))}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.subtitle || '')}</p></div><span class="curated-count">${videosForModule(item, 3).length} 条</span></div>
+        <div class="curated-links">${videosForModule(item, 2).map((video) => `<a class="curated-video" href="${escapeAttr(video.url)}" target="_blank" rel="noopener noreferrer"><span class="curated-play">${icon('play', 11)}</span><span class="curated-copy"><strong>${escapeHtml(video.title)}</strong><em>${escapeHtml(video.author)} · ${escapeHtml(video.duration)}</em></span><span class="curated-arrow">${icon('external', 12)}</span></a>`).join('')}</div>
+      </article>`).join('')}
     </div>
-    <div class="creator-grid">
-      ${list
-        .map(
-          (creator) => `<a class="creator-card" href="${creatorUrl(creator)}" target="_blank" rel="noopener noreferrer">
-            <div class="creator-top"><span class="creator-avatar">${creator.name.slice(0, 1)}</span><span class="creator-subject">${creator.subjects.map(subjectLabel).join(' / ')}</span></div>
-            <h3>${creator.name}</h3>
-            <p>${creator.focus}</p>
-            <div class="creator-levels">${creator.levels.map((item) => `<span class="level-badge level-${item}">${item}</span>`).join('')}</div>
-            <span class="creator-link">在 B 站找 TA ${icon('external', 13)}</span>
-          </a>`,
-        )
-        .join('')}
-    </div>
-    ${list.length ? '' : `<div class="material-empty">这个筛选下暂时没有收录，换一个科目或层级。</div>`}
-    <div class="video-routing">
-      <div><span>01</span><strong>从错题进入</strong><p>训练场答错后，会按题目知识点推荐对应 UP 主的讲解搜索。</p></div>
-      <div><span>02</span><strong>从模块进入</strong><p>学习地图的模块详情里，也会出现该知识点的视频入口。</p></div>
-      <div><span>03</span><strong>先做后看</strong><p>先写出自己的卡点，再看视频；看完关掉视频复述一遍。</p></div>
-    </div>
+    <div class="video-routing"><div><span>01</span><strong>从错题进入</strong><p>训练场答错后，会按题目知识点推荐对应的精选视频。</p></div><div><span>02</span><strong>从模块进入</strong><p>学习地图的模块详情里，也会出现该知识点的视频入口。</p></div><div><span>03</span><strong>先做后看</strong><p>先写出自己的卡点，再看视频；看完关掉视频复述一遍。</p></div></div>
+    <p class="video-routing-more"><a class="btn ghost small" href="#/videos">打开完整视频库 ${icon('arrowRight', 13)}</a></p>
   </section>`;
 }
 
@@ -358,7 +341,7 @@ function html(ctx) {
         <div><strong>${LISTENING_SETS.length}</strong><span>组精听</span></div>
         <div><strong>${ESSAY_MATERIALS.length}</strong><span>张素材卡</span></div>
         <div><strong>${EXPERIMENTS.length}</strong><span>个实验</span></div>
-        <div><strong>${VIDEO_CREATORS.length}</strong><span>位 UP 主</span></div>
+        <div><strong>${VIDEO_CATALOG_STATS.videos}</strong><span>条精选视频</span></div>
         <div><strong>${CHALLENGE_QUESTIONS.length}</strong><span>道压轴</span></div>
       </div>
     </section>
@@ -590,16 +573,6 @@ function mount(root, ctx) {
       ctx.navigate('explore', {
         tab: 'video',
         vsubject: filter.dataset.vsubject,
-        vlevel: ctx.route?.params?.vlevel || '全部',
-      });
-    });
-  });
-  root.querySelectorAll('[data-vlevel]').forEach((filter) => {
-    filter.addEventListener('click', () => {
-      ctx.navigate('explore', {
-        tab: 'video',
-        vsubject: ctx.route?.params?.vsubject || '全部',
-        vlevel: filter.dataset.vlevel,
       });
     });
   });
